@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Usuario - Sistema de Marcación</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+
+        .portada {
+            page-break-after: always;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a8f 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .portada-logo {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 40px;
+            background: white;
+            border-radius: 50%;
+            padding: 20px;
+        }
+
+        .portada h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .portada h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .portada .instituto {
+            font-size: 24px;
+            margin-top: 60px;
+            font-weight: 600;
+        }
+
+        .portada .version {
+            font-size: 16px;
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+
+        .contenido {
+            padding: 40px;
+        }
+
+        h1 {
+            color: #1e3a5f;
+            font-size: 36px;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 4px solid #b23a48;
+            page-break-before: always;
+        }
+
+        h2 {
+            color: #1e3a5f;
+            font-size: 28px;
+            margin: 30px 0 15px 0;
+            padding-left: 15px;
+            border-left: 5px solid #b23a48;
+        }
+
+        h3 {
+            color: #2d5a8f;
+            font-size: 22px;
+            margin: 25px 0 12px 0;
+        }
+
+        h4 {
+            color: #1e3a5f;
+            font-size: 18px;
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            margin: 12px 0;
+            text-align: justify;
+        }
+
+        .caja-info {
+            background: #e8f4f8;
+            border-left: 5px solid #2d5a8f;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .caja-importante {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .caja-peligro {
+            background: #f8d7da;
+            border-left: 5px solid #b23a48;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .caja-exito {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 40px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #b23a48;
+            font-size: 14px;
+        }
+
+        .codigo-bloque {
+            background: #1e3a5f;
+            color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        table th {
+            background: #1e3a5f;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .paso {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid #2d5a8f;
+        }
+
+        .paso-numero {
+            display: inline-block;
+            background: #2d5a8f;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .icono {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        .ejemplo {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 2px dashed #2d5a8f;
+        }
+
+        .ejemplo-titulo {
+            color: #1e3a5f;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .pantalla {
+            background: white;
+            border: 3px solid #1e3a5f;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .boton {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #2d5a8f;
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            margin: 5px;
+        }
+
+        .boton-verde {
+            background: #28a745;
+        }
+
+        .boton-rojo {
+            background: #b23a48;
+        }
+
+        .indice {
+            page-break-after: always;
+            padding: 40px;
+        }
+
+        .indice h1 {
+            page-break-before: avoid;
+        }
+
+        .indice-item {
+            margin: 15px 0;
+            padding: 10px;
+            border-bottom: 1px dotted #ccc;
+        }
+
+        .indice-item a {
+            color: #1e3a5f;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 5px;
+        }
+
+        .badge-admin {
+            background: #b23a48;
+            color: white;
+        }
+
+        .badge-usuario {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-activo {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-inactivo {
+            background: #6c757d;
+            color: white;
+        }
+
+        @media print {
+            .portada {
+                height: 100%;
+            }
+
+            h1 {
+                page-break-before: always;
+            }
+
+            .no-romper {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PORTADA -->
+    <div class="portada">
+        <div class="portada-logo">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="#1e3a5f" stroke-width="4"/>
+                <path d="M 60 100 L 80 100 L 100 60 L 120 100 L 140 100 L 140 120 L 60 120 Z" fill="#b23a48"/>
+                <path d="M 60 120 L 80 120 L 100 140 L 120 120 L 140 120 L 140 140 L 60 140 Z" fill="#1e3a5f"/>
+            </svg>
+        </div>
+        <h1>📚 MANUAL DE USUARIO</h1>
+        <h2>Sistema de Marcación de Personal</h2>
+        <div class="instituto">Instituto Superior Universitario Cotopaxi</div>
+        <div class="version">Versión 1.0 | Diciembre 2024</div>
+    </div>
+
+    <!-- ÍNDICE -->
+    <div class="indice">
+        <h1 style="page-break-before: avoid;">📑 Tabla de Contenidos</h1>
+        <div class="indice-item"><a href="#introduccion">1. Introducción</a></div>
+        <div class="indice-item"><a href="#acceso">2. Acceso al Sistema</a></div>
+        <div class="indice-item"><a href="#primer-ingreso">3. Primer Ingreso</a></div>
+        <div class="indice-item"><a href="#usuario-regular">4. Usuario Regular</a></div>
+        <div class="indice-item"><a href="#administrador">5. Panel de Administración</a></div>
+        <div class="indice-item"><a href="#faq">6. Preguntas Frecuentes</a></div>
+        <div class="indice-item"><a href="#problemas">7. Solución de Problemas</a></div>
+        <div class="indice-item"><a href="#seguridad">8. Seguridad</a></div>
+    </div>
+
+    <div class="contenido">
+        <!-- 1. INTRODUCCIÓN -->
+        <h1 id="introduccion">1. 🎯 Introducción</h1>
+
+        <p>El <strong>Sistema de Marcación</strong> del Instituto Superior Universitario Cotopaxi es una herramienta web diseñada para facilitar el registro y control de asistencia del personal.</p>
+
+        <div class="caja-info">
+            <h4>✨ Características Principales</h4>
+            <ul>
+                <li>✅ Registro digital de entradas y salidas</li>
+                <li>✅ Visualización en tiempo real de marcaciones</li>
+                <li>✅ Panel de administración completo</li>
+                <li>✅ Generación de reportes</li>
+                <li>✅ Exportación a Excel</li>
+                <li>✅ Carga masiva de usuarios</li>
+                <li>✅ Sistema de búsqueda y filtros avanzados</li>
+            </ul>
+        </div>
+
+        <!-- 2. ACCESO AL SISTEMA -->
+        <h1 id="acceso">2. 🔐 Acceso al Sistema</h1>
+
+        <h2>2.1 URL del Sistema</h2>
+        <div class="codigo-bloque">
+            http://localhost/login.html
+        </div>
+        <p><em>Nota: La dirección puede variar según la configuración de su red institucional.</em></p>
+
+        <h2>2.2 Credenciales Iniciales</h2>
+        <div class="pantalla">
+            <h3 style="color: #1e3a5f; text-align: center; margin-bottom: 30px;">🔑 Pantalla de Login</h3>
+            <div class="paso">
+                <span class="paso-numero">1</span>
+                <strong>Usuario:</strong> Su número de cédula (10 dígitos)
+                <br>
+                <code>Ejemplo: 0503046237</code>
+            </div>
+            <div class="paso">
+                <span class="paso-numero">2</span>
+                <strong>Contraseña:</strong> Su número de cédula (igual que el usuario)
+                <br>
+                <code>Primera vez: usar la cédula</code>
+            </div>
+        </div>
+
+        <div class="caja-importante">
+            <strong>⚠️ Importante:</strong> En el primer ingreso, el sistema le solicitará cambiar su contraseña por una segura.
+        </div>
+
+        <!-- 3. PRIMER INGRESO -->
+        <h1 id="primer-ingreso">3. 🚀 Primer Ingreso</h1>
+
+        <h2>3.1 Paso a Paso</h2>
+
+        <div class="paso no-romper">
+            <span class="paso-numero">1</span>
+            <strong>Acceder al Sistema</strong>
+            <p>Abra su navegador web preferido (Chrome, Firefox, Edge, Safari) e ingrese la URL del sistema.</p>
+        </div>
+
+        <div class="paso no-romper">
+            <span class="paso-numero">2</span>
+            <strong>Ingresar Credenciales</strong>
+            <ul>
+                <li>Usuario: <code>Su cédula de 10 dígitos</code></li>
+                <li>Contraseña: <code>Su cédula (misma que el usuario)</code></li>
+            </ul>
+        </div>
+
+        <div class="paso no-romper">
+            <span class="paso-numero">3</span>
+            <strong>Cambiar Contraseña</strong>
+            <p>El sistema mostrará un formulario para crear una contraseña segura.</p>
+        </div>
+
+        <h2>3.2 Requisitos de la Contraseña</h2>
+        <div class="caja-exito">
+            <h4>✅ Su contraseña debe tener:</h4>
+            <ul>
+                <li>✓ Mínimo 8 caracteres</li>
+                <li>✓ Al menos 1 letra mayúscula (A-Z)</li>
+                <li>✓ Al menos 1 número (0-9)</li>
+                <li>✓ Al menos 1 carácter especial (!@#$%^&*...)</li>
+            </ul>
+        </div>
+
+        <div class="ejemplo">
+            <div class="ejemplo-titulo">📌 Ejemplos de Contraseñas Válidas:</div>
+            <ul>
+                <li><code>MiClave2025!</code> ✅</li>
+                <li><code>Instituto@123</code> ✅</li>
+                <li><code>Cotopaxi$24</code> ✅</li>
+                <li><code>Trabajo#2025</code> ✅</li>
+            </ul>
+        </div>
+
+        <div class="ejemplo">
+            <div class="ejemplo-titulo">❌ Ejemplos de Contraseñas NO Válidas:</div>
+            <ul>
+                <li><code>12345678</code> ❌ (sin mayúsculas ni caracteres especiales)</li>
+                <li><code>password</code> ❌ (sin mayúsculas, números ni caracteres especiales)</li>
+                <li><code>MiClave</code> ❌ (sin números ni caracteres especiales)</li>
+            </ul>
+        </div>
+
+        <!-- 4. USUARIO REGULAR -->
+        <h1 id="usuario-regular">4. 👤 Usuario Regular</h1>
+
+        <h2>4.1 Dashboard Principal</h2>
+        <p>Al ingresar al sistema, verá su dashboard personal con la siguiente información:</p>
+
+        <div class="pantalla">
+            <h3 style="color: #1e3a5f;">📊 Vista del Dashboard</h3>
+            <ul>
+                <li>🏛️ Logo del Instituto Superior Universitario Cotopaxi</li>
+                <li>👋 Su nombre completo</li>
+                <li>📅 Fecha actual</li>
+                <li>⏰ Hora actual (actualización en tiempo real)</li>
+            </ul>
+        </div>
+
+        <h2>4.2 Marcar Entrada</h2>
+        <div class="paso no-romper">
+            <span class="paso-numero">1</span>
+            <strong>Al llegar al trabajo</strong>
+            <p>Haga clic en el botón: <span class="boton boton-verde">📥 MARCAR ENTRADA</span></p>
+        </div>
+
+        <div class="paso no-romper">
+            <span class="paso-numero">2</span>
+            <strong>Confirmación</strong>
+            <p>El sistema registrará automáticamente:</p>
+            <ul>
+                <li>📅 Fecha actual</li>
+                <li>⏰ Hora exacta</li>
+                <li>🌐 Dirección IP</li>
+            </ul>
+        </div>
+
+        <div class="caja-exito">
+            ✅ Verá el mensaje: <strong>"Marcación de entrada registrada exitosamente"</strong>
+        </div>
+
+        <h2>4.3 Marcar Salida</h2>
+        <div class="paso no-romper">
+            <span class="paso-numero">1</span>
+            <strong>Al retirarse del trabajo</strong>
+            <p>Haga clic en el botón: <span class="boton boton-rojo">📤 MARCAR SALIDA</span></p>
+        </div>
+
+        <div class="caja-exito">
+            ✅ Verá el mensaje: <strong>"Marcación de salida registrada exitosamente"</strong>
+        </div>
+
+        <h2>4.4 Ver Marcaciones del Día</h2>
+        <p>Todas sus marcaciones del día se mostrarán en una tabla con:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Hora</th>
+                    <th>IP</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge badge-usuario">ENTRADA</span></td>
+                    <td>08:30:15</td>
+                    <td>192.168.1.100</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-admin">SALIDA</span></td>
+                    <td>17:00:45</td>
+                    <td>192.168.1.100</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 5. ADMINISTRADOR -->
+        <h1 id="administrador">5. 👨‍💼 Panel de Administración</h1>
+
+        <div class="caja-info">
+            <strong>ℹ️ Nota:</strong> Esta sección es solo para usuarios con permisos de administrador.
+        </div>
+
+        <h2>5.1 Acceso al Panel</h2>
+        <div class="paso">
+            <span class="paso-numero">1</span>
+            Después de ingresar, verá el botón: <span class="boton">👨‍💼 Panel de Administración</span>
+        </div>
+        <div class="paso">
+            <span class="paso-numero">2</span>
+            Haga clic para acceder a las funciones administrativas
+        </div>
+
+        <h2>5.2 Estadísticas del Dashboard</h2>
+        <p>En la parte superior verá 3 tarjetas informativas:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Estadística</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Usuarios Activos</strong></td>
+                    <td>Total de usuarios habilitados en el sistema</td>
+                </tr>
+                <tr>
+                    <td><strong>Marcaciones Hoy</strong></td>
+                    <td>Cantidad total de marcaciones registradas hoy</td>
+                </tr>
+                <tr>
+                    <td><strong>Usuarios Marcaron</strong></td>
+                    <td>Cuántos usuarios diferentes marcaron hoy</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>5.3 Buscar y Filtrar Usuarios</h2>
+        <p>El sistema incluye un potente motor de búsqueda con múltiples filtros:</p>
+
+        <div class="pantalla">
+            <h3 style="color: #1e3a5f;">🔍 Sistema de Búsqueda</h3>
+
+            <div class="paso">
+                <span class="paso-numero">1</span>
+                <strong>Búsqueda por Texto</strong>
+                <p>Escriba en el campo de búsqueda para filtrar por:</p>
+                <ul>
+                    <li>Número de cédula</li>
+                    <li>Nombre del usuario</li>
+                    <li>Apellido del usuario</li>
+                    <li>Email</li>
+                </ul>
+                <p><em>Los resultados se actualizan automáticamente mientras escribe.</em></p>
+            </div>
+
+            <div class="paso">
+                <span class="paso-numero">2</span>
+                <strong>Filtro por Estado</strong>
+                <ul>
+                    <li>Todos</li>
+                    <li><span class="badge badge-activo">Activos</span></li>
+                    <li><span class="badge badge-inactivo">Inactivos</span></li>
+                </ul>
+            </div>
+
+            <div class="paso">
+                <span class="paso-numero">3</span>
+                <strong>Filtro por Rol</strong>
+                <ul>
+                    <li>Todos</li>
+                    <li><span class="badge badge-admin">Administradores</span></li>
+                    <li><span class="badge badge-usuario">Usuarios</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="ejemplo">
+            <div class="ejemplo-titulo">📌 Ejemplos de Búsqueda:</div>
+            <ul>
+                <li><code>"LOPEZ"</code> → Muestra todos los usuarios con apellido López</li>
+                <li><code>"0503"</code> → Muestra cédulas que comienzan con 0503</li>
+                <li><code>"LOPEZ"</code> + Filtro: <em>Activos</em> → Solo López activos</li>
+                <li><code>"GARCIA"</code> + Filtro: <em>Usuarios</em> → García que no son admin</li>
+            </ul>
+        </div>
+
+        <h2>5.4 Crear Nuevo Usuario</h2>
+        <div class="paso">
+            <span class="paso-numero">1</span>
+            Haga clic en: <span class="boton boton-verde">+ NUEVO USUARIO</span>
+        </div>
+        <div class="paso">
+            <span class="paso-numero">2</span>
+            Complete el formulario con los datos del empleado
+        </div>
+        <div class="paso">
+            <span class="paso-numero">3</span>
+            Haga clic en: <span class="boton boton-verde">CREAR USUARIO</span>
+        </div>
+
+        <h2>5.5 Carga Masiva desde Excel</h2>
+        <p>Permite cargar múltiples usuarios simultáneamente desde un archivo Excel.</p>
+
+        <h3>Formato del Archivo Excel</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Columna A</th>
+                    <th>Columna B</th>
+                    <th>Columna C</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>cedula</td>
+                    <td>apellidos y nombres</td>
+                    <td>contraseña</td>
+                </tr>
+                <tr>
+                    <td>0503046237</td>
+                    <td>ALBAN ROCHA GINA ALEXANDRA</td>
+                    <td>0503046237</td>
+                </tr>
+                <tr>
+                    <td>0502218803</td>
+                    <td>ALPUSIG GRANJA MAYRA ELIZABETH</td>
+                    <td>0502218803</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="caja-importante">
+            <strong>⚠️ Importante:</strong>
+            <ul>
+                <li>La Fila 1 debe contener los encabezados</li>
+                <li>Desde la Fila 2 en adelante: datos de usuarios</li>
+                <li>La contraseña inicial será la cédula</li>
+                <li>Los usuarios deberán cambiarla en el primer login</li>
+            </ul>
+        </div>
+
+        <h3>Proceso de Carga</h3>
+        <div class="paso">
+            <span class="paso-numero">1</span>
+            Haga clic en: <span class="boton">📤 CARGA MASIVA DESDE EXCEL</span>
+        </div>
+        <div class="paso">
+            <span class="paso-numero">2</span>
+            Haga clic en <strong>"Seleccionar archivo"</strong> y busque su archivo .xls o .xlsx
+        </div>
+        <div class="paso">
+            <span class="paso-numero">3</span>
+            Haga clic en: <span class="boton">📤 CARGAR USUARIOS</span>
+        </div>
+        <div class="paso">
+            <span class="paso-numero">4</span>
+            Espere mientras el sistema procesa el archivo
+        </div>
+        <div class="paso">
+            <span class="paso-numero">5</span>
+            Revise el resumen de resultados:
+            <ul>
+                <li><span style="color: green;">✅ Exitosos</span>: Usuarios creados correctamente</li>
+                <li><span style="color: red;">❌ Errores</span>: Usuarios con problemas (se mostrará el detalle)</li>
+            </ul>
+        </div>
+
+        <h2>5.6 Gestión de Usuarios</h2>
+
+        <h3>Resetear Contraseña</h3>
+        <div class="paso">
+            <span class="paso-numero">1</span>
+            Busque al usuario en la tabla
+        </div>
+        <div class="paso">
+            <span class="paso-numero">2</span>
+            Haga clic en: <span class="boton">🔑 RESET PASSWORD</span>
+        </div>
+        <div class="paso">
+            <span class="paso-numero">3</span>
+            Ingrese una nueva contraseña segura
+        </div>
+
+        <div class="caja-importante">
+            ⚠️ El usuario deberá cambiar esta contraseña en su próximo login.
+        </div>
+
+        <h3>Activar/Desactivar Usuario</h3>
+        <ul>
+            <li><span class="boton boton-rojo">❌ DESACTIVAR</span> → El usuario no podrá ingresar al sistema</li>
+            <li><span class="boton boton-verde">✅ ACTIVAR</span> → El usuario podrá ingresar nuevamente</li>
+        </ul>
+
+        <h2>5.7 Reportes</h2>
+
+        <h3>Generar Reporte de Marcaciones</h3>
+        <div class="paso">
+            <span class="paso-numero">1</span>
+            Vaya a la pestaña <strong>"REPORTES"</strong>
+        </div>
+        <div class="paso">
+            <span class="paso-numero">2</span>
+            Seleccione <strong>Fecha Inicio</strong> (Ejemplo: 01/12/2025)
+        </div>
+        <div class="paso">
+            <span class="paso-numero">3</span>
+            Seleccione <strong>Fecha Fin</strong> (Ejemplo: 22/12/2025)
+        </div>
+        <div class="paso">
+            <span class="paso-numero">4</span>
+            Haga clic en: <span class="boton">📊 GENERAR REPORTE</span>
+        </div>
+
+        <h3>Descargar Reporte en Excel</h3>
+        <div class="caja-importante">
+            ⚠️ Primero debe generar el reporte. El botón de descarga aparece solo después de generar el reporte.
+        </div>
+
+        <div class="paso">
+            <span class="paso-numero">1</span>
+            Después de generar el reporte, aparecerá: <span class="boton boton-verde">📥 DESCARGAR EXCEL/CSV</span>
+        </div>
+        <div class="paso">
+            <span class="paso-numero">2</span>
+            Haga clic para descargar el archivo
+        </div>
+        <div class="paso">
+            <span class="paso-numero">3</span>
+            El archivo se descargará como: <code>reporte_FECHAINICIO_FECHAFIN.csv</code>
+        </div>
+
+        <p>El archivo descargado es compatible con Excel, Google Sheets y otros programas de hojas de cálculo.</p>
+
+        <!-- 6. FAQ -->
+        <h1 id="faq">6. ❓ Preguntas Frecuentes</h1>
+
+        <h3>¿Puedo marcar entrada/salida varias veces al día?</h3>
+        <p><strong>Sí.</strong> El sistema permite múltiples marcaciones. Por ejemplo, puede marcar salida para almorzar y luego entrada al regresar.</p>
+
+        <h3>¿Qué hago si olvido mi contraseña?</h3>
+        <p>Contacte a un <strong>administrador</strong> del sistema para que resetee su contraseña.</p>
+
+        <h3>¿Puedo cambiar mi contraseña cuando quiera?</h3>
+        <p>El sistema permite cambios obligatorios (primer login o después de un reset). Para cambios voluntarios, consulte con su administrador.</p>
+
+        <h3>¿Por qué no puedo ingresar?</h3>
+        <p>Verifique:</p>
+        <ul>
+            <li>✅ Que su usuario esté <span class="badge badge-activo">ACTIVO</span></li>
+            <li>✅ Que esté usando la contraseña correcta</li>
+            <li>✅ Que haya cambiado su contraseña del primer login</li>
+        </ul>
+
+        <h3>¿Desde dónde puedo marcar?</h3>
+        <p>Puede marcar desde cualquier dispositivo conectado a la red del instituto:</p>
+        <ul>
+            <li>💻 Computadora de escritorio</li>
+            <li>💻 Laptop</li>
+            <li>📱 Tablet</li>
+            <li>📱 Teléfono móvil (WiFi del instituto)</li>
+        </ul>
+
+        <!-- 7. PROBLEMAS -->
+        <h1 id="problemas">7. 🔧 Solución de Problemas</h1>
+
+        <h2>Error: "403 Forbidden"</h2>
+        <div class="caja-peligro">
+            <strong>Causa:</strong> Problema de configuración del servidor.<br>
+            <strong>Solución:</strong> Contacte al administrador del sistema.
+        </div>
+
+        <h2>Error: "La contraseña no cumple requisitos"</h2>
+        <div class="caja-peligro">
+            <strong>Causa:</strong> La contraseña no es suficientemente segura.<br>
+            <strong>Solución:</strong> Asegúrese que tenga:
+            <ul>
+                <li>✓ Mínimo 8 caracteres</li>
+                <li>✓ Al menos 1 mayúscula</li>
+                <li>✓ Al menos 1 número</li>
+                <li>✓ Al menos 1 carácter especial</li>
+            </ul>
+        </div>
+
+        <h2>Error: "Usuario ya existe"</h2>
+        <div class="caja-peligro">
+            <strong>Causa:</strong> Ya existe un usuario con esa cédula.<br>
+            <strong>Solución:</strong> Busque al usuario en la lista para verificar.
+        </div>
+
+        <!-- 8. SEGURIDAD -->
+        <h1 id="seguridad">8. 🔒 Seguridad</h1>
+
+        <h2>Recomendaciones de Seguridad</h2>
+        <div class="caja-exito">
+            <ul>
+                <li>✅ No comparta su contraseña con nadie</li>
+                <li>✅ Use una contraseña única para este sistema</li>
+                <li>✅ Cierre sesión al terminar de usar el sistema</li>
+                <li>✅ No deje su sesión abierta en computadoras compartidas</li>
+                <li>✅ Cambie su contraseña periódicamente</li>
+            </ul>
+        </div>
+
+        <h2>Contraseñas Seguras</h2>
+        <div class="ejemplo">
+            <div class="ejemplo-titulo">✅ Ejemplos de BUENAS contraseñas:</div>
+            <ul>
+                <li><code>Instituto2025!</code></li>
+                <li><code>Cotopaxi@123</code></li>
+                <li><code>MiTrabajo$24</code></li>
+                <li><code>SegurA#2025</code></li>
+            </ul>
+        </div>
+
+        <div class="ejemplo">
+            <div class="ejemplo-titulo">❌ EVITE estas contraseñas:</div>
+            <ul>
+                <li><code>12345678</code> - Muy simple</li>
+                <li><code>password</code> - Palabra del diccionario</li>
+                <li><code>01011990</code> - Fecha de nacimiento</li>
+                <li><code>micedula</code> - Información personal</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <h3 style="color: #1e3a5f;">Instituto Superior Universitario Cotopaxi</h3>
+            <p>Sistema de Marcación de Personal</p>
+            <p>Versión 1.0 | Diciembre 2024</p>
+            <p style="margin-top: 20px; font-size: 12px;">© 2024 - Todos los derechos reservados</p>
+        </div>
+    </div>
+</body>
+</html>

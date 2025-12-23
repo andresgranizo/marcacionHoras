@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: marcacion-db
+    restart: always
+    environment:
+      POSTGRES_USER: marcacion_user
+      POSTGRES_PASSWORD: marcacion_pass_2024
+      POSTGRES_DB: marcaciones_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - marcacion-network
+
+  # Backend (Node.js + Express)
+  backend:
+    build: ./backend
+    container_name: marcacion-backend
+    restart: always
+    environment:
+      NODE_ENV: production
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: marcacion_user
+      DB_PASSWORD: marcacion_pass_2024
+      DB_NAME: marcaciones_db
+      JWT_SECRET: tu_secreto_super_seguro_2024_cambiar_esto
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+    networks:
+      - marcacion-network
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+  # Frontend (Nginx)
+  frontend:
+    build: ./frontend
+    container_name: marcacion-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - marcacion-network
+
+networks:
+  marcacion-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
